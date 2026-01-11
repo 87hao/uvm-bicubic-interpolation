@@ -1,0 +1,18 @@
+# EDA Tools temporary files
+work/
+transcript
+*.wlf
+*.vcd
+*.ucdb
+*.log
+*.wdb
+modelsim.ini
+
+# Python temporary files
+__pycache__/
+*.pyc
+sim_data/
+
+# OS files
+.DS_Store
+Thumbs.db
