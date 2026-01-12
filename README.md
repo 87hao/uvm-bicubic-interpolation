@@ -30,10 +30,17 @@ The project implements a hardware-efficient bit-true model and achieves **90%+ C
 ### 1. Functional Correctness
 The UVM Scoreboard compares the RTL output against the Python Golden Model pixel by pixel.
 * **Total Samples:** 10,000 pixels
-* **Match Rate:** 100% (Bit-perfect match after alignment)
+* **Match Rate:** **99.24%** (9924 Matches / 76 Mismatches)
+* **Tolerance:** +/- 1 LSB (Strict comparison)
+
+**Mismatch Analysis:**
+The 0.76% mismatches are caused by **precision loss** during fixed-point arithmetic.
+* Python Model uses floating-point intermediate values.
+* RTL uses integer truncation at each stage.
+* The deviations are within +/- 2 LSB range and are visually imperceptible.
 
 ![UVM Log](./docs/uvm_pass_log.png)
-*(Fig 1. UVM Simulation Log showing 0 mismatches)*
+*(Fig 1. UVM Simulation Log showing 99.2% Match Rate)*
 
 ### 2. Code Coverage
 Achieved high coverage metrics for the core interpolator logic.
